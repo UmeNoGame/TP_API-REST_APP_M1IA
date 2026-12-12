@@ -1,9 +1,21 @@
 // Contrôleur des créneaux
 import { findAllCreneaux, reserveCreneauById } from '../models/creneauxModel.js';
 
-// renvoie la liste de tous les créneaux
+// renvoie la liste de tous les créneaux avec leur disponibilité
 export function getAllCreneaux(req, res) {
-  return res.status(200).json(findAllCreneaux());
+  const liste = [];
+
+  // on indique seulement si le créneau est libre, sans montrer qui l'a réservé
+  for (const creneau of findAllCreneaux()) {
+    liste.push({
+      id: creneau.id,
+      debut: creneau.debut,
+      fin: creneau.fin,
+      disponible: creneau.reservePar === null
+    });
+  }
+
+  return res.status(200).json(liste);
 }
 
 // réserve un créneau pour l'utilisateur connecté
