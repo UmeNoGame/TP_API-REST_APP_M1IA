@@ -3,8 +3,8 @@
 const creneaux = [
   { id: 1, debut: "2026-12-15T09:00", fin: "2026-12-15T10:00", reservePar: null },
   { id: 2, debut: "2026-12-15T10:00", fin: "2026-12-15T11:00", reservePar: null },
-  { id: 3, debut: "2026-12-16T11:00", fin: "2026-12-15T12:00", reservePar: null },
-  { id: 4, debut: "2026-12-16T14:00", fin: "2026-12-15T12:00", reservePar: null }
+  { id: 3, debut: "2026-12-16T11:00", fin: "2026-12-16T12:00", reservePar: null },
+  { id: 4, debut: "2026-12-16T14:00", fin: "2026-12-16T15:00", reservePar: null }
 ];
 
 // Renvoie tous les créneaux.
