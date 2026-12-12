@@ -10,6 +10,16 @@ export function register(req, res) {
     return res.status(400).json({ message: "email et password sont obligatoires" });
   }
 
+  // l'email doit ressembler à un email : quelquechose@domaine.extension
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    return res.status(400).json({ message: "Le format de l'email est invalide" });
+  }
+
+  // le mot de passe doit faire au moins 6 caractères
+  if (password.length < 6) {
+    return res.status(400).json({ message: "Le mot de passe doit contenir au moins 6 caractères" });
+  }
+
   // un email ne peut être utilisé qu'une fois
   if (findUserByEmail(email)) {
     return res.status(409).json({ message: "Cet email est déjà utilisé" });
